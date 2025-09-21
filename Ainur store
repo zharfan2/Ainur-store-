@@ -1,0 +1,204 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TopUp Mobile Legends — Ainur TopUp</title>
+  <meta name="description" content="Website top up Mobile Legends siap pakai. Edit harga, rekening, dan metode pembayaran di script." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1020;--card:#0f1724;--accent:#ffb86b;--muted:#9aa4b2}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,Arial;background:linear-gradient(180deg,var(--bg),#071021);color:#eaf2ff}
+    .wrap{max-width:980px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    .logo{display:flex;gap:12px;align-items:center}
+    .brand{font-weight:700}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+    .grid{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:18px}
+    h1{margin:0 0 8px;font-size:20px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    select,input,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .product{display:flex;align-items:center;justify-content:space-between;padding:12px;border-radius:10px;margin-bottom:10px;background:rgba(255,255,255,0.01)}
+    .price{font-weight:700}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;border:0;background:var(--accent);color:#071018;font-weight:700;text-decoration:none}
+    .muted{color:var(--muted);font-size:13px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:880px){.grid{grid-template-columns:1fr;}.hero-right{order:-1}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="brand">Ainur TopUp</div>
+        <div class="muted">Top up Mobile Legends — Siap pakai</div>
+      </div>
+      <div class="muted">Contact: wa.me/62812xxxx (contoh)</div>
+    </header><section class="grid">
+  <main>
+    <div class="card">
+      <h1>Pilih Paket Top Up</h1>
+      <p class="muted">Pilih server, masukkan ID & jumlah diamond. Sistem akan menghitung total otomatis.</p>
+
+      <div id="product-list" style="margin-top:12px">
+        <!-- products injected by JS -->
+      </div>
+
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0">
+
+      <h2 style="font-size:16px;margin:8px 0">Form Pemesanan</h2>
+      <div style="display:grid;gap:10px">
+        <div>
+          <label>Game</label>
+          <select id="game" disabled>
+            <option>Mobile Legends</option>
+          </select>
+        </div>
+        <div>
+          <label>Server / Region</label>
+          <select id="server"></select>
+        </div>
+        <div>
+          <label>Player ID (in-game)</label>
+          <input id="playerId" placeholder="Contoh: 123456789" />
+        </div>
+        <div>
+          <label>Pilih Paket</label>
+          <select id="package">
+            <!-- options injected by JS -->
+          </select>
+        </div>
+        <div>
+          <label>Nama Pembeli</label>
+          <input id="buyerName" placeholder="Nama lengkap" />
+        </div>
+        <div>
+          <label>Nomor WA</label>
+          <input id="phone" placeholder="62812xxxx" />
+        </div>
+        <div>
+          <label>Catatan (opsional)</label>
+          <textarea id="note" rows="3" placeholder="Contoh: jam sibuk mohon cepat"></textarea>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+          <div class="muted">Total: <span id="total">Rp 0</span></div>
+          <button class="btn" id="orderBtn">Buat Pesanan</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <aside class="hero-right">
+    <div class="card">
+      <h3>Ringkasan Pesanan</h3>
+      <div style="margin-top:10px">
+        <div class="muted">Game: <strong>Mobile Legends</strong></div>
+        <div class="muted">Server: <span id="summary-server">-</span></div>
+        <div class="muted">Player ID: <span id="summary-id">-</span></div>
+        <div class="muted">Paket: <span id="summary-pkg">-</span></div>
+        <div class="muted">Nama: <span id="summary-name">-</span></div>
+        <div style="margin-top:12px;padding:10px;background:rgba(255,255,255,0.02);border-radius:8px">
+          <div class="muted">Metode pembayaran:</div>
+          <div style="margin-top:8px">Transfer Bank / E-Money / Pulsa (atur sendiri)</div>
+        </div>
+        <div style="margin-top:10px" class="muted">Untuk integrasi pembayaran (midtrans/stripe/ipay88), tambahkan backend atau gunakan link pembayaran eksternal.</div>
+      </div>
+    </div>
+
+    <div style="height:12px"></div>
+    <div class="card">
+      <h3>Instruksi Deploy</h3>
+      <ol class="muted" style="padding-left:18px;margin:6px 0 0">
+        <li>Upload file ini sebagai <code>index.html</code> di repo GitHub kamu.</li>
+        <li>Aktifkan GitHub Pages (main → /root).</li>
+        <li>Untuk terima pembayaran, hubungkan ke layanan pembayaran atau kirim invoice manual.</li>
+      </ol>
+    </div>
+  </aside>
+</section>
+
+<footer>
+  <div class="muted">© <span id="yr"></span> Ainur TopUp — Template siap pakai</div>
+</footer>
+
+  </div>  <script>
+    // Data paket (edit sesuai harga kamu)
+    const PACKAGES = [
+      {id:'pkg1',name:'66 Diamond',price:7000},
+      {id:'pkg2',name:'138 Diamond',price:14000},
+      {id:'pkg3',name:'266 Diamond',price:26000},
+      {id:'pkg4',name:'656 Diamond',price:64000},
+      {id:'pkg5',name:'1400 Diamond',price:128000}
+    ];
+
+    const SERVERS = ['SEA','ID','PH','MY','VN'];
+
+    const productList = document.getElementById('product-list');
+    const packageSelect = document.getElementById('package');
+    const serverSelect = document.getElementById('server');
+    const totalEl = document.getElementById('total');
+
+    function formatRp(v){ return 'Rp '+v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+    function init(){
+      // render products
+      PACKAGES.forEach(p=>{
+        const el = document.createElement('div'); el.className='product';
+        el.innerHTML = `<div>${p.name}</div><div class="price">${formatRp(p.price)}</div>`;
+        productList.appendChild(el);
+        const opt = document.createElement('option'); opt.value=p.id; opt.textContent=`${p.name} — ${formatRp(p.price)}`; packageSelect.appendChild(opt);
+      });
+      SERVERS.forEach(s=>{ const o=document.createElement('option'); o.value=s; o.textContent=s; serverSelect.appendChild(o); });
+
+      // default total
+      updateTotal();
+
+      packageSelect.addEventListener('change',updateTotal);
+      serverSelect.addEventListener('change',updateSummary);
+      document.getElementById('playerId').addEventListener('input',updateSummary);
+      document.getElementById('buyerName').addEventListener('input',updateSummary);
+
+      document.getElementById('orderBtn').addEventListener('click',createOrder);
+      document.getElementById('yr').textContent=new Date().getFullYear();
+    }
+
+    function findPackage(id){return PACKAGES.find(p=>p.id===id)||PACKAGES[0];}
+
+    function updateTotal(){
+      const pkgId = packageSelect.value || PACKAGES[0].id;
+      const price = findPackage(pkgId).price;
+      totalEl.textContent = formatRp(price);
+      updateSummary();
+    }
+
+    function updateSummary(){
+      const pkg = findPackage(packageSelect.value||PACKAGES[0].id);
+      document.getElementById('summary-pkg').textContent = pkg.name + ' — ' + formatRp(pkg.price);
+      document.getElementById('summary-server').textContent = serverSelect.value || '-';
+      document.getElementById('summary-id').textContent = document.getElementById('playerId').value || '-';
+      document.getElementById('summary-name').textContent = document.getElementById('buyerName').value || '-';
+    }
+
+    function createOrder(){
+      const playerId = document.getElementById('playerId').value.trim();
+      const name = document.getElementById('buyerName').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      if(!playerId || !name || !phone){ alert('Isi Player ID, Nama, dan Nomor WA dulu.'); return; }
+      const pkg = findPackage(packageSelect.value||PACKAGES[0].id);
+      const server = serverSelect.value;
+      const note = document.getElementById('note').value;
+      // contoh: kirim via WhatsApp (otomatis buka chat WA dengan isi pesan)
+      const waMsg = encodeURIComponent(`Pesanan TopUp%0AGame: Mobile Legends%0AServer: ${server}%0APlayer ID: ${playerId}%0APaket: ${pkg.name} - ${formatRp(pkg.price)}%0ATotal: ${formatRp(pkg.price)}%0ANama: ${name}%0ANo WA: ${phone}%0Acatatan: ${note}`);
+      const waLink = `https://wa.me/62812xxxx?text=${waMsg}`; // ganti 62812xxxx dengan nomor admin kamu
+      if(confirm('Buat pesanan dan buka WhatsApp untuk mengirim order?')){
+        window.open(waLink,'_blank');
+      }
+    }
+
+    init();
+  </script></body>
+</html>
